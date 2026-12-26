@@ -1,0 +1,6 @@
+# Private signing key: anyone who has it can publish updates that replace the app
+signing/
+
+build/
+platform-tools/
+fire-tv-before-*.txt

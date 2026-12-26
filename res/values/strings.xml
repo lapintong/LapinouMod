@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LapinouMod</string>
+    <string name="service_description">Opens the clean home page when Amazon\'s home page appears, and your startup app when the Fire TV wakes. It sees which app is in front. It cannot read the screen or your key presses.</string>
+</resources>
