@@ -34,7 +34,7 @@ You need a computer on the same home network as the Fire TV. It takes about 10 m
 
 ### 2. Run the installer
 
-[Download LapinouMod](https://github.com/lapintong/LapinouMod/archive/refs/heads/main.zip) and unzip it.
+[Download LapinouMod.zip](https://github.com/lapintong/LapinouMod/releases/latest/download/LapinouMod.zip) from the latest release and unzip it.
 
 **Windows:** double-click `Install.cmd`. If Windows shows a warning, choose **More info > Run anyway**. The installer offers to download Google's `adb` tool if you don't have it.
 
@@ -104,6 +104,8 @@ $env:ANDROID_HOME = 'C:\path\to\Android\Sdk'
 ```
 
 The first build makes a signing key in `signing`. Keep it private, and keep it safe: updates must be signed with the same key.
+
+To publish a new version, raise `versionCode` and `versionName` in `AndroidManifest.xml`, build, update `docs/release-notes.md`, and push to `main`. GitHub then makes the release.
 
 ## Licence
 

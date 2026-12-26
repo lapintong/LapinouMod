@@ -1,0 +1,25 @@
+# Publishes a release when the version in AndroidManifest.xml has none yet.
+name: Release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          version=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' AndroidManifest.xml)
+          test -n "$version"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already published"
+            exit 0
+          fi
+          git archive --format=zip --prefix=LapinouMod/ -o LapinouMod.zip HEAD
+          gh release create "v$version" LapinouMod.zip LapinouMod.apk \
+            --target "$GITHUB_SHA" --title "LapinouMod $version" --notes-file docs/release-notes.md
