@@ -2,6 +2,8 @@
 
 A clean home page for Amazon Fire TV, with no ads.
 
+Website: [mylinuxbox.eu](https://mylinuxbox.eu/lapinoumod.html)
+
 ![The LapinouMod home page](docs/home.png)
 
 - **Your app at startup.** Pick an app, such as Plex, Jellyfin or YouTube. It opens when the Fire TV starts and each time it wakes.
